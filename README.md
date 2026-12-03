@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="#-三步装好">三步装好</a> ·
+  <a href="#-安装">一句话安装</a> ·
   <a href="#-一次对话长什么样">对话示例</a> ·
   <a href="#-为什么要先问你过去的事">为什么先问过去</a> ·
   <a href="#-常见问题">常见问题</a> ·
@@ -37,7 +37,19 @@
 - ✅ **每条建议都能做**：做什么、什么时候做、怎么判断自己走在正轨上、不顺时怎么办。
 - 🔒 **数据留在你电脑上**：排盘全部本地离线计算。
 
-## 🚀 三步装好
+## 🚀 安装
+
+### 最简单：一句话
+
+对你的 AI 助手（Claude Code、Codex 或其他能跑命令的 agent）说：
+
+```
+安装这个skill：https://github.com/CodePothunter/Fate3in1
+```
+
+它会按下方「[给 AI agent 的安装说明](#-给-ai-agent-的安装说明)」自动完成下载、装依赖、自检和接入。
+
+### 手动三步
 
 它是标准的 `SKILL.md` 格式技能，**不绑定任何一个 AI 工具**：排盘脚本是普通的 Python + Node 程序，任何能读文件、能跑命令的 agent 都能用。
 
@@ -62,7 +74,16 @@ python skills/fate3in1/scripts/doctor.py       # 自检，全部 ✅ 就好了
 
 **③ 开始聊**：对你的 agent 说「用三盘合参帮我看看……」。
 
-> 💡 不熟悉命令行？把仓库地址发给你的 AI 助手，说「帮我安装这个仓库里的 fate3in1 技能」，它会按上面的步骤做。
+### 🤖 给 AI agent 的安装说明
+
+> 如果你是被用户要求「安装这个 skill」的 AI agent，请按顺序执行，每步失败就停下来把错误告诉用户：
+
+1. **检查前置**：`python3 --version`（需 3.8–3.13；若默认是 3.14，找 3.12/3.13）与 `node --version`（需 ≥ 18）。缺哪个就告诉用户需要先装哪个，不要擅自用系统包管理器安装。
+2. **下载**：克隆到一个长期存放的位置（不要放临时目录），例如 `git clone https://github.com/CodePothunter/Fate3in1.git ~/Fate3in1`；已存在则 `git -C ~/Fate3in1 pull`。
+3. **装依赖**：`python3 ~/Fate3in1/skills/fate3in1/scripts/setup.py`（会在技能目录内建 `.venv` 并安装 iztro，约 600 MB、需联网几分钟）。
+4. **自检**：`python3 ~/Fate3in1/skills/fate3in1/scripts/doctor.py`，必须全部 ✅（含金标准盘）。
+5. **接入你自己**：把 `~/Fate3in1/skills/fate3in1` 软链到你所在 harness 的技能目录——Claude Code 为 `~/.claude/skills/fate3in1`，Codex CLI 为 `~/.codex/skills/fate3in1`，其他工具按其文档；若你的 harness 没有技能目录，就记住 `~/Fate3in1/skills/fate3in1/SKILL.md` 的路径，用户提到三盘合参、八字、紫微、吠陀时先读它。
+6. **告诉用户**：装在哪里、自检结果，以及怎么开始——「对我说：用三盘合参帮我看看……，然后告诉我你的出生日期、时间、地点和性别」。
 
 ## 📝 你只需要准备 5 件事
 
