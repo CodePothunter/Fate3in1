@@ -4,7 +4,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
-  <img src="https://img.shields.io/badge/Agent%20Skill-Claude%20Code-8A63D2" alt="Claude Code Skill">
+  <img src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A63D2" alt="Agent Skill (SKILL.md)">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20any%20agent-555555" alt="Works with Claude Code, Codex and any agent">
   <img src="https://img.shields.io/badge/python-3.8–3.13-3776AB" alt="Python 3.8–3.13">
   <img src="https://img.shields.io/badge/node-%E2%89%A518-339933" alt="Node ≥18">
   <img src="https://img.shields.io/badge/tests-38%20passing-brightgreen" alt="38 tests passing">
@@ -38,16 +39,30 @@
 
 ## 🚀 三步装好
 
-需要电脑上有 Python 3.8–3.13 和 Node.js 18 以上。
+它是标准的 `SKILL.md` 格式技能，**不绑定任何一个 AI 工具**：排盘脚本是普通的 Python + Node 程序，任何能读文件、能跑命令的 agent 都能用。
+
+**① 下载并装环境**（需要 Python 3.8–3.13 和 Node.js 18+）
 
 ```bash
-git clone <this-repo> Fate3in1 && cd Fate3in1
+git clone https://github.com/CodePothunter/Fate3in1.git && cd Fate3in1
 python skills/fate3in1/scripts/setup.py        # 安装依赖（约 600 MB，几分钟）
 python skills/fate3in1/scripts/doctor.py       # 自检，全部 ✅ 就好了
-ln -s "$(pwd)/skills/fate3in1" ~/.claude/skills/fate3in1   # 接入 Claude Code
 ```
 
-> 💡 不熟悉命令行？打开 Claude Code，直接说「帮我安装这个仓库里的 fate3in1 技能」，把仓库地址发给它即可。
+**② 接入你用的 agent**（任选其一）
+
+| 你用的工具 | 怎么接入 |
+|---|---|
+| Claude Code | `ln -s "$(pwd)/skills/fate3in1" ~/.claude/skills/fate3in1`（只在某个项目里用：放进该项目的 `.claude/skills/`） |
+| OpenAI Codex CLI | `ln -s "$(pwd)/skills/fate3in1" ~/.codex/skills/fate3in1` |
+| 其他支持 `SKILL.md` 技能的 agent | 把 `skills/fate3in1` 目录放进（或软链到）该工具的技能目录，具体位置见它的文档 |
+| **任何 agent（通用）** | 不用安装，直接对它说：「请阅读 `/你的路径/Fate3in1/skills/fate3in1/SKILL.md`，按里面的流程帮我做三盘合参」 |
+
+用软链而不是复制，`git pull` 更新后自动生效。
+
+**③ 开始聊**：对你的 agent 说「用三盘合参帮我看看……」。
+
+> 💡 不熟悉命令行？把仓库地址发给你的 AI 助手，说「帮我安装这个仓库里的 fate3in1 技能」，它会按上面的步骤做。
 
 ## 📝 你只需要准备 5 件事
 
@@ -65,15 +80,15 @@ ln -s "$(pwd)/skills/fate3in1" ~/.claude/skills/fate3in1   # 接入 Claude Code
 
 > **你**：用三盘合参帮我看看，明年适合换工作吗？
 >
-> **Claude**：可以。先问几个基本信息——你的出生日期是？
+> **助手**：可以。先问几个基本信息——你的出生日期是？
 >
 > **你**：1990 年 3 月 15 日，下午两点半左右，北京出生，男。
 >
-> **Claude**：好的，盘排好了。在谈明年之前，我先问你两件过去的事，看看这套盘在你身上准不准：2018 年前后，你的生活里有什么比较大的变化吗？
+> **助手**：好的，盘排好了。在谈明年之前，我先问你两件过去的事，看看这套盘在你身上准不准：2018 年前后，你的生活里有什么比较大的变化吗？
 >
 > **你**：那年换了城市，去上海工作了。
 >
-> **Claude**：对上了。（……再问一件……）
+> **助手**：对上了。（……再问一件……）
 >
 > 那说回你的问题：**明年下半年（2027 年 7–12 月）是更好的窗口**，把握中等偏上。上半年更适合准备——把作品集更新好，约几位前同事聊聊行业机会。如果到 6 月底还没有任何面试邀约，说明外部窗口还没开，可以先在现岗位争取新项目……
 
@@ -117,7 +132,7 @@ ln -s "$(pwd)/skills/fate3in1" ~/.claude/skills/fate3in1   # 接入 Claude Code
 
 <details><summary><b>我的信息会被上传吗？</b></summary>
 
-排盘全部在你电脑上离线完成，结果存在本地，不会进 Git（已被忽略）。只有一种例外：出生地很偏、内置城市表里查不到时，它会**先问你同意**，再把地名发给 OpenStreetMap 查经纬度。你和 Claude 的对话本身遵循 Claude 的隐私政策。
+排盘全部在你电脑上离线完成，结果存在本地，不会进 Git（已被忽略）。只有一种例外：出生地很偏、内置城市表里查不到时，它会**先问你同意**，再把地名发给 OpenStreetMap 查经纬度。你和 AI 助手的对话本身，遵循你所用平台的隐私政策。
 </details>
 
 <details><summary><b>可以帮家人朋友看吗？</b></summary>
@@ -156,7 +171,7 @@ python $S/calibrate.py score --case cases/me                           # 采信 
 
 ```
 Fate3in1/
-├── skills/fate3in1/              ← 技能本体（软链到 ~/.claude/skills/）
+├── skills/fate3in1/              ← 技能本体（软链到你所用 agent 的技能目录）
 │   ├── SKILL.md                  入口：标准对话、阶段、命令、硬规则
 │   ├── reference/                workflow · calibration · fusion · timing · domains · guidance · evidence
 │   ├── templates/                intake（接案）· report（报告）
@@ -194,7 +209,7 @@ Fate3in1/
 <a id="english"></a>
 ## English
 
-**Fate3in1** is a Claude Code skill for everyday users who want a thoughtful reading from three traditions at once — Chinese **BaZi**, **Zi Wei Dou Shu**, and **Vedic Jyotish**.
+**Fate3in1** is a harness-agnostic agent skill (standard `SKILL.md` format — works with Claude Code, Codex, or any agent that can read files and run commands) for everyday users who want a thoughtful reading from three traditions at once — Chinese **BaZi**, **Zi Wei Dou Shu**, and **Vedic Jyotish**.
 
 - **Just chat**: give your birth date, time (approximate is fine), place and your question; no jargon needed.
 - **Checks itself on you first**: before forecasting, it asks two or three questions about your past — with predictions sealed *before* you answer — so you can see how well the chart fits you.
@@ -202,4 +217,4 @@ Fate3in1/
 - **Private by default**: all charting runs locally and offline (online place lookup only with your consent).
 - **One-step charting** for developers: `chart.py quick` produces natal charts, a year-by-year timeline and monthly views in ~15 seconds.
 
-Install: `python skills/fate3in1/scripts/setup.py && python skills/fate3in1/scripts/doctor.py`. License: **AGPL-3.0-only**. Not medical, legal, financial or psychological advice; never predicts death.
+Install: `python skills/fate3in1/scripts/setup.py && python skills/fate3in1/scripts/doctor.py`, then symlink `skills/fate3in1` into your agent's skills directory (e.g. `~/.claude/skills/` or `~/.codex/skills/`) — or simply tell any agent to read `skills/fate3in1/SKILL.md` and follow it. License: **AGPL-3.0-only**. Not medical, legal, financial or psychological advice; never predicts death.
