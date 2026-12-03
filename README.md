@@ -1,0 +1,205 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Fate3in1 · 八字 × 紫微斗数 × 吠陀占星 三盘合参" width="100%">
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
+  <img src="https://img.shields.io/badge/Agent%20Skill-Claude%20Code-8A63D2" alt="Claude Code Skill">
+  <img src="https://img.shields.io/badge/python-3.8–3.13-3776AB" alt="Python 3.8–3.13">
+  <img src="https://img.shields.io/badge/node-%E2%89%A518-339933" alt="Node ≥18">
+  <img src="https://img.shields.io/badge/tests-38%20passing-brightgreen" alt="38 tests passing">
+</p>
+
+<p align="center">
+  <b>告诉它你的生日、时间和出生地，再说说你在纠结什么。<br>
+  它会同时看八字、紫微、吠陀三套盘，先用你过去的经历核对一遍准不准，<br>
+  再用大白话告诉你：接下来哪段时间适合做什么、要留意什么。</b>
+</p>
+
+<p align="center">
+  <a href="#-三步装好">三步装好</a> ·
+  <a href="#-一次对话长什么样">对话示例</a> ·
+  <a href="#-为什么要先问你过去的事">为什么先问过去</a> ·
+  <a href="#-常见问题">常见问题</a> ·
+  <a href="#-给开发者">给开发者</a> ·
+  <a href="#english">English</a>
+</p>
+
+---
+
+## ✨ 它能帮你做什么
+
+- 💬 **用聊天的方式问**：不用懂命理术语，就像问一位懂行的朋友——「明年适合换工作吗？」「这两年感情会有变化吗？」
+- 🔮 **三套盘一起看**：中国的八字和紫微斗数，加上印度的吠陀占星，同一时刻排出，彼此印证。
+- 🎯 **先核对，再预测**：先问你两三件过去的事，看这套盘在你身上准不准，再谈未来——不准的地方会直接告诉你。
+- 🗓️ **给日历时间，不给玄学黑话**：「2027 年 3–6 月适合主动争取」，而不是「癸卯流月官星透出」。
+- ✅ **每条建议都能做**：做什么、什么时候做、怎么判断自己走在正轨上、不顺时怎么办。
+- 🔒 **数据留在你电脑上**：排盘全部本地离线计算。
+
+## 🚀 三步装好
+
+需要电脑上有 Python 3.8–3.13 和 Node.js 18 以上。
+
+```bash
+git clone <this-repo> Fate3in1 && cd Fate3in1
+python skills/fate3in1/scripts/setup.py        # 安装依赖（约 600 MB，几分钟）
+python skills/fate3in1/scripts/doctor.py       # 自检，全部 ✅ 就好了
+ln -s "$(pwd)/skills/fate3in1" ~/.claude/skills/fate3in1   # 接入 Claude Code
+```
+
+> 💡 不熟悉命令行？打开 Claude Code，直接说「帮我安装这个仓库里的 fate3in1 技能」，把仓库地址发给它即可。
+
+## 📝 你只需要准备 5 件事
+
+| | 说明 |
+|---|---|
+| **想问什么** | 越具体越好：「明年该不该换工作」比「看看运势」更好回答 |
+| **出生日期** | 公历、农历都行 |
+| **出生时间** | 越准越好；「下午两三点」「午时」「不记得了」也可以，它会按精度处理 |
+| **出生地** | 写城市就行，繁体、省名也认得 |
+| **性别** | |
+
+## 💬 一次对话长什么样
+
+> 以下为示意，实际措辞因人而异。
+
+> **你**：用三盘合参帮我看看，明年适合换工作吗？
+>
+> **Claude**：可以。先问几个基本信息——你的出生日期是？
+>
+> **你**：1990 年 3 月 15 日，下午两点半左右，北京出生，男。
+>
+> **Claude**：好的，盘排好了。在谈明年之前，我先问你两件过去的事，看看这套盘在你身上准不准：2018 年前后，你的生活里有什么比较大的变化吗？
+>
+> **你**：那年换了城市，去上海工作了。
+>
+> **Claude**：对上了。（……再问一件……）
+>
+> 那说回你的问题：**明年下半年（2027 年 7–12 月）是更好的窗口**，把握中等偏上。上半年更适合准备——把作品集更新好，约几位前同事聊聊行业机会。如果到 6 月底还没有任何面试邀约，说明外部窗口还没开，可以先在现岗位争取新项目……
+
+## 🎯 为什么要先问你过去的事
+
+<p align="center"><img src="assets/workflow.svg" alt="接案 → 起盘 → 对轨 → 现状 → 推演 → 指导，回访回到对轨" width="100%"></p>
+
+三套盘里信息非常多，任何事情都能被「事后解释」。所以它会**先把对你过去某一年的判断写下来、封存好，再问你**——听完答案才说「我早就看出来了」的，一律不算数。
+
+这一步还有两个好处：
+
+- **出生时间不确定时，帮你选对盘**：差十几分钟可能就是另一张盘，它会出题把它们区分开；
+- **知道哪类信号在你身上灵**：之后的判断更有分寸。
+
+不想答也可以跳过，它会如实告诉你：没核对过，把握要降一档。
+
+## 🧩 三套盘怎么一起看
+
+**合参不是投票。** 三套盘是从三个角度看同一个人：八字擅长看格局层次，紫微擅长看人和事的性质，吠陀擅长把时间点定准。它不会数「几票赞成」，而是问「什么样的人生能让三套盘的说法同时成立」，把它们拼成一幅完整的画像。
+
+另外，三套盘的「一年」并不是同一天开始的，它会各按各的算：
+
+<p align="center"><img src="assets/boundaries.svg" alt="2026 年：八字立春 2/4、紫微正月初一 2/17、吠陀小运 3/1 换" width="100%"></p>
+
+## ❓ 常见问题
+
+<details><summary><b>不知道准确的出生时间怎么办？</b></summary>
+
+说个大概就行（「下午两三点」「午时」）。它会把这个范围内可能的盘都排出来，再问你几件过去的事来区分。完全不记得也能看一部分，还可以做「生时校正」。
+</details>
+
+<details><summary><b>准吗？</b></summary>
+
+它不承诺准，而是先在你身上**检验**准不准：对轨时对上几题、没对上几题，都会写进结果里。命理是文化传统和自我反思的工具，请把它当作参考，而不是定论。
+</details>
+
+<details><summary><b>会预测寿命、生死吗？</b></summary>
+
+不会。它被明确禁止预测死亡和寿数；涉及健康、法律、钱的大事，会建议你找专业人士。
+</details>
+
+<details><summary><b>我的信息会被上传吗？</b></summary>
+
+排盘全部在你电脑上离线完成，结果存在本地，不会进 Git（已被忽略）。只有一种例外：出生地很偏、内置城市表里查不到时，它会**先问你同意**，再把地名发给 OpenStreetMap 查经纬度。你和 Claude 的对话本身遵循 Claude 的隐私政策。
+</details>
+
+<details><summary><b>可以帮家人朋友看吗？</b></summary>
+
+可以，但请先征得对方同意；涉及对方的部分，它只回答与你自己的决定相关的内容。
+</details>
+
+<details><summary><b>为什么是 AGPL？能商用吗？</b></summary>
+
+内置的吠陀计算引擎、PyJHora 和 Swiss Ephemeris 都要求 AGPL。可以商用，但如果以网络服务形式提供给他人（包括修改版），需要公开对应源码。详见 [NOTICE.md](NOTICE.md)。
+</details>
+
+## 🛠 给开发者
+
+<details>
+<summary><b>命令行用法</b></summary>
+
+```bash
+S=skills/fate3in1/scripts
+python $S/chart.py quick    --case cases/me --date 1990-03-15 --time 14:30 --uncertainty 10 --gender M --place 北京
+python $S/chart.py timeline --case cases/me --from 2020 --to 2030      # 逐年三盘
+python $S/chart.py months   --case cases/me --year 2027                # 流月三盘
+python $S/chart.py years    --case cases/me --candidates "2027,2028"   # 候选年份并排比较
+python $S/calibrate.py diff --case cases/me --from 2005 --to 2025      # 多套盘时：找能区分它们的年份
+python $S/calibrate.py register --case cases/me --when 2018 --domain 迁移 \
+    --question "2018 年前后生活里有什么大变化？" --predict "H1=迁移类变化" --predict "H2=无明显变动"
+python $S/calibrate.py answer --case cases/me --probe P1 --text "那年去了上海" --outcome H1=hit,H2=miss
+python $S/calibrate.py score --case cases/me                           # 采信 / 继续问 / 分不开
+```
+
+只知时辰 `--zhi 午`（子时写 `早子`/`晚子`）· 农历 `--lunar [--leap]` · 夏令时 `--dst ask|on|off` · 经纬度 `--lat --lon --tz` · 查不到的地名 `--geocode`（需用户同意）
+</details>
+
+<details>
+<summary><b>目录结构</b></summary>
+
+```
+Fate3in1/
+├── skills/fate3in1/              ← 技能本体（软链到 ~/.claude/skills/）
+│   ├── SKILL.md                  入口：标准对话、阶段、命令、硬规则
+│   ├── reference/                workflow · calibration · fusion · timing · domains · guidance · evidence
+│   ├── templates/                intake（接案）· report（报告）
+│   ├── scripts/                  chart · calibrate · doctor · setup + birth/bazi/ziwei/vedic/render
+│   ├── engine/ziwei/             iztro 2.6.5 适配器（→ JSON）
+│   └── vendor/vedic-calculator/  上游吠陀引擎 v1.2.8（AGPL，未修改）
+├── tests/                        38 个单元/集成测试
+├── assets/                       README 配图
+└── LICENSE · NOTICE.md · third_party_licenses/
+```
+</details>
+
+<details>
+<summary><b>计算口径</b></summary>
+
+| 系统 | 引擎 | 口径（可切换，或作为起盘假设展开） |
+|---|---|---|
+| 八字 | lunar_python | 年/月柱按节气瞬间（北京时间）；日/时柱按真太阳时；晚子换日；分钟级起运并给出交运日 |
+| 紫微 | iztro 2.6.5 | 真太阳时日期 + 时辰；正月初一分年；全书派四化；宫干飞化、离心/向心自化、流曜；闰月按十五分半 |
+| 吠陀 | vedic-calculator engine v1.2.8 + PyJHora 4.8.6 + Swiss Ephemeris | True Chitra 岁差；整宫制；平交点；MD/AD/PD；慢行星过运与换座日期 |
+
+`doctor.py` 每次运行都会对一张「金标准盘」做回归：八字日柱/时干经纯算术独立核验；紫微、吠陀与上一代工具链交叉一致；星运、胎元、命宫与 lunar_python 在 4000 个随机时刻上逐一对拍。
+</details>
+
+## 🙏 致谢
+
+[iztro](https://github.com/SylarLong/iztro)（MIT）· [lunar-python](https://github.com/6tail/lunar-python)（MIT）· [vedic-astro-skills](https://github.com/CNWU16/vedic-astro-skills)（AGPL-3.0）· [PyJHora](https://github.com/naturalstupid/PyJHora)（AGPL-3.0）· [Swiss Ephemeris](https://www.astro.com/swisseph/)（Astrodienst AG）· [pysweph](https://github.com/sailorfe/pysweph)。完整版权与许可见 [NOTICE.md](NOTICE.md)。
+
+## ⚖️ 许可与边界
+
+代码与文档以 **GNU AGPL-3.0-only** 发布。本项目用于文化学习、研究与个人反思，**不构成**医疗、法律、金融、心理等专业意见。
+
+---
+
+<a id="english"></a>
+## English
+
+**Fate3in1** is a Claude Code skill for everyday users who want a thoughtful reading from three traditions at once — Chinese **BaZi**, **Zi Wei Dou Shu**, and **Vedic Jyotish**.
+
+- **Just chat**: give your birth date, time (approximate is fine), place and your question; no jargon needed.
+- **Checks itself on you first**: before forecasting, it asks two or three questions about your past — with predictions sealed *before* you answer — so you can see how well the chart fits you.
+- **Plain-language, calendar-based advice**: concrete time windows, what to do, how to tell you're on track, and what to do if not.
+- **Private by default**: all charting runs locally and offline (online place lookup only with your consent).
+- **One-step charting** for developers: `chart.py quick` produces natal charts, a year-by-year timeline and monthly views in ~15 seconds.
+
+Install: `python skills/fate3in1/scripts/setup.py && python skills/fate3in1/scripts/doctor.py`. License: **AGPL-3.0-only**. Not medical, legal, financial or psychological advice; never predicts death.

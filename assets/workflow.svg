@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="Fate3in1 流程：接案、起盘、对轨、现状、推演、指导，回访后回到对轨">
+  <style>
+    text { font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif; fill: #191919; }
+    .t { font-size: 22px; font-weight: 700; }
+    .n { font-size: 14px; font-weight: 700; fill: #666666; }
+    .d { font-size: 14px; fill: #444444; }
+    .card { fill: #ffffff; stroke: #d0d4da; stroke-width: 1.5; }
+    .key { fill: #eef5fd; stroke: #257de0; stroke-width: 2; }
+    .arr { stroke: #9aa1ab; stroke-width: 2; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa1ab"/></marker></defs>
+  <rect width="1200" height="330" rx="16" fill="#f7f8fa"/>
+  <g transform="translate(24,60)">
+    <rect class="card" x="0" width="166" height="170" rx="12"/>
+    <text class="n" x="18" y="30">0</text><text class="t" x="18" y="62">接案</text>
+    <text class="d" x="18" y="96">生辰与精度来源</text><text class="d" x="18" y="118">现状 · 约束 · 目标</text><text class="d" x="18" y="140">原始问题（原话）</text>
+    <path class="arr" d="M168,85 H192"/>
+    <rect class="card" x="196" width="166" height="170" rx="12"/>
+    <text class="n" x="214" y="30">1</text><text class="t" x="214" y="62">起盘</text>
+    <text class="d" x="214" y="96">三盘同一时刻</text><text class="d" x="214" y="118">展开起盘假设</text><text class="d" x="214" y="140">可信度逐条标注</text>
+    <path class="arr" d="M364,85 H388"/>
+    <rect class="key" x="392" width="166" height="170" rx="12"/>
+    <text class="n" x="410" y="30" style="fill:#257de0">2 · 核心</text><text class="t" x="410" y="62">对轨</text>
+    <text class="d" x="410" y="96">先注册预测再提问</text><text class="d" x="410" y="118">SHA-256 链式封存</text><text class="d" x="410" y="140">区分题定盘</text>
+    <path class="arr" d="M560,85 H584"/>
+    <rect class="card" x="588" width="166" height="170" rx="12"/>
+    <text class="n" x="606" y="30">3</text><text class="t" x="606" y="62">现状</text>
+    <text class="d" x="606" y="96">“此刻”落到三盘</text><text class="d" x="606" y="118">与自述逐条对照</text><text class="d" x="606" y="140">对不上不硬拗</text>
+    <path class="arr" d="M756,85 H780"/>
+    <rect class="card" x="784" width="166" height="170" rx="12"/>
+    <text class="n" x="802" y="30">4</text><text class="t" x="802" y="62">推演</text>
+    <text class="d" x="802" y="96">大运→流年→流月</text><text class="d" x="802" y="118">证据分级 A/B/C/D</text><text class="d" x="802" y="140">关键结论一致性复核</text>
+    <path class="arr" d="M952,85 H976"/>
+    <rect class="card" x="980" width="166" height="170" rx="12"/>
+    <text class="n" x="998" y="30">5</text><text class="t" x="998" y="62">指导</text>
+    <text class="d" x="998" y="96">时间窗 + 动作</text><text class="d" x="998" y="118">检验点 + 备选</text><text class="d" x="998" y="140">安全边界</text>
+    <path class="arr" d="M1063,174 V222 H475 V178"/>
+    <text class="d" x="769" y="246" text-anchor="middle" style="fill:#666666">回访：检验点到期 → 作为新的对轨题记入台账</text>
+  </g>
+  <text x="24" y="38" style="font-size:18px;font-weight:700">一次完整咨询的六个阶段</text>
+</svg>

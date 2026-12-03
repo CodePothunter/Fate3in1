@@ -1,0 +1,14 @@
+{
+  "name": "fate3in1-ziwei-engine",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Ziwei Doushu charting adapter for the fate3in1 skill (wraps iztro, outputs JSON).",
+  "license": "AGPL-3.0-only",
+  "main": "ziwei_chart.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "iztro": "2.6.5"
+  }
+}

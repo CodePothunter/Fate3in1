@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv
+skills/fate3in1/.venv
+venv/
+
+# Node
+node_modules/
+
+# 案例数据含个人生辰与经历，绝不入库
+cases/
+**/cases/
+
+# Misc
+.DS_Store
+*.log
