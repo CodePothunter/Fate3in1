@@ -232,6 +232,24 @@ class TestZiwei(unittest.TestCase):
         for a, b in zip(zw["months"], zw["months"][1:]):
             self.assertEqual(a["to"], b["from"])
 
+    def test_overlay(self):
+        """叠宫：运限十二宫各落本命哪一宫，与运限命宫落点一致，且按宫序逆行排布。"""
+        import ziwei as Z
+        import render as R
+        h = BR.build_hypotheses(golden_birth())[0]
+        y = Z.chart(h, "M", years=[2026])["years"][0]
+        for layer in ("yearly", "decadal"):
+            ov = y[layer]["overlay"]
+            self.assertEqual(len(ov), 12)
+            self.assertEqual(len({e["natal"] for e in ov}), 12)
+            self.assertEqual(len({e["flow"] for e in ov}), 12)
+            by = {e["flow"]: e for e in ov}
+            self.assertEqual(by["命宫"]["natal"], y[layer]["natalPalace"])
+            self.assertEqual(by["兄弟宫"]["index"], (by["命宫"]["index"] - 1) % 12)
+        line = R._overlay(y["yearly"], y["decadal"])
+        self.assertTrue(line.startswith("流命=本命夫妻宫/大限"))
+        self.assertEqual(line.count("；"), 11)
+
 
 class TestVedic(unittest.TestCase):
     @classmethod
