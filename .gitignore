@@ -11,6 +11,9 @@ node_modules/
 # 案例数据含个人生辰与经历，绝不入库
 cases/
 **/cases/
+# 紫占单论（未关联案例）的默认目录：含问事原文
+zhan/
+**/zhan/
 
 # Misc
 .DS_Store

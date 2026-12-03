@@ -397,5 +397,102 @@ class TestCalibrationLedger(unittest.TestCase):
         self.assertEqual(t, {})
 
 
+class TestZhanMoment(unittest.TestCase):
+    def setUp(self):
+        import zhan as ZH
+        self.ZH = ZH
+
+    def test_local_and_offset(self):
+        inst, _ = self.ZH.parse_moment("2026-12-03 21:40", "Asia/Shanghai")
+        self.assertEqual(inst, datetime(2026, 12, 3, 13, 40, tzinfo=timezone.utc))
+        inst, _ = self.ZH.parse_moment("2026-12-03 21:40:30+08:00", "America/New_York")   # 显式偏移优先
+        self.assertEqual(inst, datetime(2026, 12, 3, 13, 40, 30, tzinfo=timezone.utc))
+        inst, _ = self.ZH.parse_moment("2026-12-03T13:40Z", "Asia/Tokyo")
+        self.assertEqual(inst, datetime(2026, 12, 3, 13, 40, tzinfo=timezone.utc))
+
+    def test_dst_gap_and_overlap_fail_hard(self):
+        with self.assertRaises(ValueError):
+            self.ZH.parse_moment("2026-03-08 02:30", "America/New_York")      # 拨快空档
+        with self.assertRaises(ValueError):
+            self.ZH.parse_moment("2026-11-01 01:30", "America/New_York")      # 回拨重复
+        with self.assertRaises(ValueError):
+            self.ZH.parse_moment("明天下午", "Asia/Shanghai")
+
+    def test_boundary_candidates(self):
+        self.assertEqual(len(self.ZH.shichen_candidates(datetime(2026, 12, 3, 12, 0), "")), 1)   # 午时正中
+        got = self.ZH.shichen_candidates(datetime(2026, 12, 3, 12, 57), "")
+        self.assertEqual([BR.zhi_of(t) for t in got][:2], ["午", "未"])
+        got = self.ZH.shichen_candidates(datetime(2026, 12, 3, 13, 3), "")
+        self.assertEqual([BR.zhi_of(t) for t in got][:2], ["未", "午"])
+
+
+@unittest.skipUnless(HAS_NODE, "node 不可用")
+class TestZhanCast(unittest.TestCase):
+    def setUp(self):
+        import zhan as ZH
+        self.ZH = ZH
+        self.dir = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def _run(self, *argv):
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            return self.ZH.main(list(argv))
+
+    def test_origin_palace_table(self):
+        """来因宫 = 年干所在宫，不落子丑：甲戌 乙酉 丙申 丁未 戊午 己巳 庚辰 辛卯 壬寅 癸亥。"""
+        want = dict(zip("甲乙丙丁戊己庚辛壬癸", ["戌", "酉", "申", "未", "午", "巳", "辰", "卯", "寅", "亥"]))
+        for y in range(2020, 2030):
+            c = self.ZH.scene_chart(datetime(y, 7, 1, 12, 0), "M")
+            stem = c["ziwei"]["meta"]["chineseDate"][0]
+            self.assertEqual(c["heaven"]["gz"], stem + want[stem], y)
+            self.assertEqual(c["direction"], "顺" if "甲丙戊庚壬".find(stem) >= 0 else "逆", y)
+            self.assertEqual(c["human"]["name"], "命宫")
+
+    def test_cast_register_resolve_and_tamper(self):
+        z = os.path.join(self.dir, "zhan")
+        self.assertEqual(self._run("cast", "--question", "能成吗", "--gender", "F", "--place", "上海",
+                                   "--at", "2026-12-03 21:40", "--dir", z), 0)
+        rec = _load(os.path.join(z, "Z1.json"))
+        self.assertEqual((rec["charts"][0]["shichen"], rec["charts"][0]["heaven"]["gz"]), ("亥", "丙申"))
+        self.assertEqual([t["ganzhi"] for t in rec["charts"][0]["time_mutagens"]], ["丙午", "己亥", "辛亥", "己亥"])
+        with self.assertRaises(SystemExit):
+            self._run("resolve", "--dir", z, "--entry", "Q1", "--outcome", "hit", "--text", "x")   # 未封存
+        with self.assertRaises(SystemExit):
+            self._run("register", "--dir", z, "--cast", "Z1", "--predict", "能", "--check-by", "2026-12-01")
+        self._run("register", "--dir", z, "--cast", "Z1", "--predict", "能", "--check-by", "2026-12-31")
+        self._run("resolve", "--dir", z, "--entry", "Q1", "--outcome", "hit", "--text", "成了")
+        with self.assertRaises(SystemExit):
+            self._run("resolve", "--dir", z, "--entry", "Q1", "--outcome", "miss", "--text", "改口")
+        t, overdue, problems = self.ZH.tally(z, _load(os.path.join(z, "ledger.json")))
+        self.assertEqual((t["单论"]["hit"], problems, overdue), (1, [], []))
+        rec["question"] = "改过的问题"
+        with open(os.path.join(z, "Z1.json"), "w", encoding="utf-8") as f:
+            json.dump(rec, f, ensure_ascii=False)
+        t, _o, problems = self.ZH.tally(z, _load(os.path.join(z, "ledger.json")))
+        self.assertEqual(t, {})
+        self.assertTrue(any("被改动" in p for p in problems))
+
+    def test_cast_linked_to_case(self):
+        import chart as C
+        case = os.path.join(self.dir, "demo")
+        with redirect_stdout(io.StringIO()):
+            C.main(["natal", "--case", case, "--date", "1990-03-15", "--time", "14:30", "--uncertainty", "0",
+                    "--gender", "M", "--place", "北京", "--as-of", "2026-12-03"])
+        self._run("cast", "--question", "晋升能过吗", "--place", "北京", "--case", case, "--at", "2026-12-03 15:00")
+        rec = _load(os.path.join(case, "zhan", "Z1.json"))
+        self.assertEqual(rec["gender"], "M")                        # 命主本人发问：取命主性别
+        n = rec["natal"]
+        self.assertEqual(n["hypothesis"], "H1")
+        self.assertEqual(n["bazi"]["liunian"]["ganzhi"], "丙午")
+        self.assertEqual(n["bazi"]["liuyue"]["ganzhi"], "己亥")      # 大雪(12-07)前仍是亥月
+        self.assertEqual(n["bazi"]["liuri"]["ganzhi"], "辛亥")
+        self.assertEqual(n["ziwei"]["yearly"]["natalPalace"], "夫妻宫")
+        self.assertTrue(n["vedic"]["dasha"]["md"])
+        with open(os.path.join(case, "zhan", "Z1.md"), encoding="utf-8") as f:
+            self.assertIn("命主此刻", f.read())
+
+
 if __name__ == "__main__":
     unittest.main()

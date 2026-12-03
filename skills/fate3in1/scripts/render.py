@@ -35,6 +35,25 @@ def _mut(ms):
     return " ".join("%s·%s→%s" % (m["mutagen"], m["star"], m["palace"]) for m in ms)
 
 
+def ziwei_palace_table(zw, decadal=True):
+    """紫微十二宫事实表（本命盘与紫占现场盘共用）。现场盘不看大限，decadal=False 省去该列。"""
+    head = ["宫位", "干支", "主星", "辅星", "杂曜"] + (["大限(虚岁)"] if decadal else []) + ["宫干飞化", "三方四正"]
+    o = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    by_name = {p["name"]: p for p in zw["palaces"]}
+    for name in PALACE_ORDER:
+        p = by_name.get(name)
+        if not p:
+            continue
+        tag = name + ("·身" if p["isBody"] else "") + ("·来因" if p["isOrigin"] else "")
+        cells = [tag, p["stem"] + p["branch"], _j([_star(s) for s in p["major"]], "，", "空宫"),
+                 _j([_star(s) for s in p["minor"]], "，"), _j(p["adjective"], "，")]
+        if decadal:
+            cells.append("%s–%s" % (p["decadal"]["range"][0], p["decadal"]["range"][1]))
+        cells += [_mut(p["fly"]), _j(p["surround"], "/")]
+        o.append("| " + " | ".join(cells) + " |")
+    return o
+
+
 # ───────────────────────────── 本命 ─────────────────────────────
 
 def natal_md(label, b, hyp, nat, zw, vsum, as_of, vedic_now, structured_name):
@@ -107,18 +126,7 @@ def natal_md(label, b, hyp, nat, zw, vsum, as_of, vedic_now, structured_name):
     o.append("- 生年四化：%s" % _mut(m["birthMutagen"]))
     o.append("- 符号：[庙旺得利平不陷]亮度；[生年X]生年四化；[↓X]离心自化（本宫干化本宫星）；[↑X]向心自化（对宫干化入）")
     o.append("")
-    o.append("| 宫位 | 干支 | 主星 | 辅星 | 杂曜 | 大限(虚岁) | 宫干飞化 | 三方四正 |")
-    o.append("|---|---|---|---|---|---|---|---|")
-    by_name = {p["name"]: p for p in zw["palaces"]}
-    for name in PALACE_ORDER:
-        p = by_name.get(name)
-        if not p:
-            continue
-        tag = name + ("·身" if p["isBody"] else "") + ("·来因" if p["isOrigin"] else "")
-        o.append("| %s | %s%s | %s | %s | %s | %s–%s | %s | %s |" % (
-            tag, p["stem"], p["branch"], _j([_star(s) for s in p["major"]], "，", "空宫"),
-            _j([_star(s) for s in p["minor"]], "，"), _j(p["adjective"], "，"),
-            p["decadal"]["range"][0], p["decadal"]["range"][1], _mut(p["fly"]), _j(p["surround"], "/")))
+    o += ziwei_palace_table(zw)
     o.append("")
 
     # 吠陀
@@ -175,6 +183,28 @@ def _flow_key(flow):
     return "；".join(bits)
 
 
+FLOW_ORDER = ["命宫", "兄弟宫", "夫妻宫", "子女宫", "财帛宫", "疾厄宫",
+              "迁移宫", "仆役宫", "官禄宫", "田宅宫", "福德宫", "父母宫"]
+
+
+def _overlay(yz, dz):
+    """叠宫：流年各宫 → 本命宫（· 同一位置的大限宫）。只列事实，不解读。"""
+    yo, do = yz.get("overlay") or [], dz.get("overlay") or []
+    if not yo:
+        return ""
+    dec_at = {d["index"]: d["flow"] for d in do}
+    by_flow = {e["flow"]: e for e in yo}
+    bits = []
+    for f in FLOW_ORDER:
+        e = by_flow.get(f)
+        if not e:
+            continue
+        d = dec_at.get(e["index"])
+        bits.append("流%s=本命%s%s" % (f.rstrip("宫") if f != "命宫" else "命", e["natal"],
+                                      ("/大限" + d) if d else ""))
+    return "；".join(bits)
+
+
 def timeline_md(label, hyp, nat, zw, chart, years, bazi_rows):
     o = []
     o.append("# 三盘逐年时间线 · %s · %s · %d–%d" % (label, hyp.id, years[0], years[-1]))
@@ -214,6 +244,9 @@ def timeline_md(label, hyp, nat, zw, chart, years, bazi_rows):
         yz = z["yearly"]
         o.append("  - 流年 %s%s 命宫落本命**%s**；流年四化 %s；小限 %s" % (
             yz["stem"], yz["branch"], yz["natalPalace"], _mut(yz["mutagen"]), z["smallLimit"]["natalPalace"]))
+        ov = _overlay(yz, dz)
+        if ov:
+            o.append("  - 叠宫（流年宫=本命宫/同位大限宫）：%s" % ov)
         fk = _flow_key(yz["flowStars"])
         if fk:
             o.append("  - 流曜：%s" % fk)

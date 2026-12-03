@@ -116,6 +116,8 @@ function main() {
     const decFlow = {};
     arr(h.decadal.stars).forEach((g, k) => arr(g).forEach((s) => { (decFlow[nameAt(k)] = decFlow[nameAt(k)] || []).push(s.name); }));
     const decPalace = palaces[h.decadal.index];
+    // 叠宫：运限十二宫各落本命哪一宫（palaceNames[k] = 本命 index k 上的运限宫名）
+    const overlay = (item) => arr(item.palaceNames).map((n, k) => ({ flow: label(n), natal: nameAt(k), index: k }));
     return {
       year: y.year,
       date: y.date,
@@ -124,13 +126,13 @@ function main() {
         index: h.decadal.index, natalPalace: nameAt(h.decadal.index),
         stem: h.decadal.heavenlyStem, branch: h.decadal.earthlyBranch,
         range: decPalace ? decPalace.decadal.range : null,
-        mutagen: mutList(h.decadal.mutagen), flowStars: decFlow,
+        mutagen: mutList(h.decadal.mutagen), flowStars: decFlow, overlay: overlay(h.decadal),
       },
       smallLimit: { index: h.age.index, natalPalace: nameAt(h.age.index) },
       yearly: {
         index: h.yearly.index, natalPalace: nameAt(h.yearly.index),
         stem: h.yearly.heavenlyStem, branch: h.yearly.earthlyBranch,
-        mutagen: mutList(h.yearly.mutagen), flowStars: flow,
+        mutagen: mutList(h.yearly.mutagen), flowStars: flow, overlay: overlay(h.yearly),
       },
     };
   });

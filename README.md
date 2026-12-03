@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20any%20agent-555555" alt="Works with Claude Code, Codex and any agent">
   <img src="https://img.shields.io/badge/python-3.8–3.13-3776AB" alt="Python 3.8–3.13">
   <img src="https://img.shields.io/badge/node-%E2%89%A518-339933" alt="Node ≥18">
-  <img src="https://img.shields.io/badge/tests-38%20passing-brightgreen" alt="38 tests passing">
+  <img src="https://img.shields.io/badge/tests-44%20passing-brightgreen" alt="44 tests passing">
 </p>
 
 <p align="center">
@@ -24,6 +24,7 @@
   <a href="#-安装">一句话安装</a> ·
   <a href="#-一次对话长什么样">对话示例</a> ·
   <a href="#-为什么要先问你过去的事">为什么先问过去</a> ·
+  <a href="#-占一件具体的事实验性">占一件事</a> ·
   <a href="#-常见问题">常见问题</a> ·
   <a href="#-给开发者">给开发者</a> ·
   <a href="#english">English</a>
@@ -38,6 +39,7 @@
 - 🎯 **先核对，再预测**：先问你两三件过去的事，看这套盘在你身上准不准，再谈未来——不准的地方会直接告诉你。
 - 🗓️ **给日历时间，不给玄学黑话**：「2027 年 3–6 月适合主动争取」，而不是「癸卯流月官星透出」。
 - ✅ **每条建议都能做**：做什么、什么时候做、怎么判断自己走在正轨上、不顺时怎么办。
+- 🎲 **也能占一件具体的事**（实验性）：「这次面试能不能过？」——用你问事的时辰起一张紫微盘来看；事关你本人时，再对照你的三套盘。
 - 🔒 **数据留在你电脑上**：排盘全部本地离线计算。
 
 ## 🚀 安装
@@ -137,6 +139,19 @@ python skills/fate3in1/scripts/doctor.py       # 自检，全部 ✅ 就好了
 
 <p align="center"><img src="assets/boundaries.svg" alt="2026 年：八字立春 2/4、紫微正月初一 2/17、吠陀小运 3/1 换" width="100%"></p>
 
+## 🎲 占一件具体的事（实验性）
+
+有时候你想问的不是「这几年怎么样」，而是**眼前的一件事**：
+
+> **你**：下个月的晋升答辩，能过吗？
+>
+> **助手**：我用你问这句话的时辰起一卦。……（看完）……能过，但第一轮大概率要补材料，12 月底前会有结果。这个判断我已经封存好了，到时候告诉我结果。
+
+- **不用出生信息也能占**：用的是「起心动念的那个时辰」，紫微斗数里叫「紫占」。别人的事、新闻里的事也能问。
+- **事关你本人时更进一步**：如果它已经给你排过三套盘，会同时看你此刻的大运、流年、流月，判断这件事放在你眼下的运里是顺势还是逆势。
+- **先封存、到期回访**：每一卦的判断和回访日期都先封存，到期问你结果，记下命中与否。同一件事只占一次，不满意也不重起。
+- **实话**：紫占是近人发展出来的用法，不是古法，各家说法不一；它在这里准不准**还没有数据**，正是靠一次次回访攒出来。请把它当作参考。
+
 ## ❓ 常见问题
 
 <details><summary><b>不知道准确的出生时间怎么办？</b></summary>
@@ -185,6 +200,10 @@ python $S/calibrate.py register --case cases/me --when 2018 --domain 迁移 \
     --question "2018 年前后生活里有什么大变化？" --predict "H1=迁移类变化" --predict "H2=无明显变动"
 python $S/calibrate.py answer --case cases/me --probe P1 --text "那年去了上海" --outcome H1=hit,H2=miss
 python $S/calibrate.py score --case cases/me                           # 采信 / 继续问 / 分不开
+python $S/zhan.py cast --question "这次面试能不能过？" --place 上海 --gender F [--case cases/me]  # 紫占现场盘（实验性）
+python $S/zhan.py register --dir cases/me/zhan --cast Z1 --predict "能过" --check-by 2026-12-31  # 先封存预测
+python $S/zhan.py resolve  --dir cases/me/zhan --entry Q1 --outcome hit --text "过了"            # 到期回访
+python $S/zhan.py stats    --dir cases/me/zhan                                                  # 命中率 + 逾期清单
 ```
 
 只知时辰 `--zhi 午`（子时写 `早子`/`晚子`）· 农历 `--lunar [--leap]` · 夏令时 `--dst ask|on|off` · 经纬度 `--lat --lon --tz` · 查不到的地名 `--geocode`（需用户同意）
@@ -197,12 +216,12 @@ python $S/calibrate.py score --case cases/me                           # 采信 
 Fate3in1/
 ├── skills/fate3in1/              ← 技能本体（软链到你所用 agent 的技能目录）
 │   ├── SKILL.md                  入口：标准对话、阶段、命令、硬规则
-│   ├── reference/                workflow · calibration · fusion · timing · domains · guidance · evidence
+│   ├── reference/                workflow · calibration · fusion · timing · domains · guidance · evidence · zhan
 │   ├── templates/                intake（接案）· report（报告）
-│   ├── scripts/                  chart · calibrate · doctor · setup + birth/bazi/ziwei/vedic/render
+│   ├── scripts/                  chart · calibrate · zhan · doctor · setup + birth/bazi/ziwei/vedic/render
 │   ├── engine/ziwei/             iztro 2.6.5 适配器（→ JSON）
 │   └── vendor/vedic-calculator/  上游吠陀引擎 v1.2.8（AGPL，未修改）
-├── tests/                        38 个单元/集成测试
+├── tests/                        44 个单元/集成测试
 ├── assets/                       README 配图
 └── LICENSE · NOTICE.md · third_party_licenses/
 ```
@@ -238,6 +257,7 @@ Fate3in1/
 - **Just chat**: give your birth date, time (approximate is fine), place and your question; no jargon needed.
 - **Checks itself on you first**: before forecasting, it asks two or three questions about your past — with predictions sealed *before* you answer — so you can see how well the chart fits you.
 - **Plain-language, calendar-based advice**: concrete time windows, what to do, how to tell you're on track, and what to do if not.
+- **Ask about one specific event** (experimental): casts a Zi Wei chart for the double-hour in which you ask ("Zi Zhan"); if the matter concerns you, it is read alongside your three natal charts. Every prediction is sealed with a follow-up date and scored when the outcome is known — there is no accuracy data for this mode yet.
 - **Private by default**: all charting runs locally and offline (online place lookup only with your consent).
 - **One-step charting** for developers: `chart.py quick` produces natal charts, a year-by-year timeline and monthly views in ~15 seconds.
 
