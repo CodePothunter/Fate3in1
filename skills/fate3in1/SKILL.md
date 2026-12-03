@@ -64,6 +64,10 @@ python <SKILL>/scripts/zhan.py resolve  --dir <占事目录> --entry Q1 --outcom
 python <SKILL>/scripts/zhan.py stats    --dir <占事目录>     # 占事目录默认 <case>/zhan 或 ./zhan
 ```
 
+### 1c. 命例题 / 大赛选择题（没有命主可以对轨）
+
+不走第 1 节的对话流程：起盘（`chart.py natal` + `timeline` 覆盖题目涉及的年份）后，**完整读 `reference/contest.md` 并按它作答**——它是维护者在三届大赛实测过的断盘总纲。`fusion.md` 的分级与 §7 候选挑选照常适用；冲突时以 `contest.md` 为准。
+
 ## 2. 五个阶段（细则见 `reference/workflow.md`）
 
 

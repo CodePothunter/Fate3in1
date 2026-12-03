@@ -54,6 +54,29 @@ def ziwei_palace_table(zw, decadal=True):
     return o
 
 
+TAIJI_ROWS = [("夫妻宫", "配偶"), ("父母宫", "父母（飞星派：父）"), ("兄弟宫", "兄弟姐妹（飞星派：母）"),
+              ("子女宫", "子女"), ("仆役宫", "朋友·合伙·客户")]
+
+
+def taiji(zw, pivot):
+    """立太极：以本命 pivot 宫为某六亲的命宫，返回 {该六亲的宫名: 本命宫名}。宫序逆行：兄弟 = 命 index − 1。"""
+    by_idx = {p["index"]: p["name"] for p in zw["palaces"]}
+    t = next(p["index"] for p in zw["palaces"] if p["name"] == pivot)
+    return {name: by_idx[(t - k) % 12] for k, name in enumerate(PALACE_ORDER)}
+
+
+def ziwei_taiji_table(zw):
+    """六亲转宫（立太极）事实表：某六亲的某宫落在本命哪一宫。配合各宫宫干飞化与逐年叠宫使用。"""
+    short = [n.replace("宫", "") for n in PALACE_ORDER]
+    o = ["**六亲转宫（立太极）**：以该六亲宫为其命宫，其余各宫依次落在本命何宫（如「配偶的疾厄」=本命仆役宫）。",
+         "", "| 太极点（六亲） | " + " | ".join("其" + s for s in short) + " |",
+         "|" + "---|" * (len(short) + 1)]
+    for pivot, who in TAIJI_ROWS:
+        m = taiji(zw, pivot)
+        o.append("| %s · %s | %s |" % (pivot, who, " | ".join(m[n].replace("宫", "") for n in PALACE_ORDER)))
+    return o
+
+
 # ───────────────────────────── 本命 ─────────────────────────────
 
 def natal_md(label, b, hyp, nat, zw, vsum, as_of, vedic_now, structured_name):
@@ -127,6 +150,8 @@ def natal_md(label, b, hyp, nat, zw, vsum, as_of, vedic_now, structured_name):
     o.append("- 符号：[庙旺得利平不陷]亮度；[生年X]生年四化；[↓X]离心自化（本宫干化本宫星）；[↑X]向心自化（对宫干化入）")
     o.append("")
     o += ziwei_palace_table(zw)
+    o.append("")
+    o += ziwei_taiji_table(zw)
     o.append("")
 
     # 吠陀

@@ -246,6 +246,12 @@ class TestZiwei(unittest.TestCase):
             by = {e["flow"]: e for e in ov}
             self.assertEqual(by["命宫"]["natal"], y[layer]["natalPalace"])
             self.assertEqual(by["兄弟宫"]["index"], (by["命宫"]["index"] - 1) % 12)
+        # 立太极：以命宫为太极 = 恒等；配偶（夫妻宫）的疾厄 = 本命仆役宫；父母宫的夫妻 = 兄弟宫
+        zw = Z.chart(h, "M")
+        self.assertEqual(R.taiji(zw, "命宫"), {n: n for n in R.PALACE_ORDER})
+        self.assertEqual(R.taiji(zw, "夫妻宫")["疾厄宫"], "仆役宫")
+        self.assertEqual(R.taiji(zw, "父母宫")["夫妻宫"], "兄弟宫")
+        self.assertEqual(len(R.ziwei_taiji_table(zw)), 4 + len(R.TAIJI_ROWS))
         line = R._overlay(y["yearly"], y["decadal"])
         self.assertTrue(line.startswith("流命=本命夫妻宫/大限"))
         self.assertEqual(line.count("；"), 11)
