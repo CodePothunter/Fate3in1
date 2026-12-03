@@ -1,6 +1,9 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Fate3in1 · 八字 × 紫微斗数 × 吠陀占星 三盘合参" width="100%">
+  <img src="assets/hero.gif" alt="三条命运波澜（八字、紫微、吠陀）交织汇聚成一点，化作一条人生轨迹" width="100%">
 </p>
+
+<h1 align="center">Fate3in1 · 三盘合参</h1>
+<p align="center"><b>八字 × 紫微斗数 × 吠陀占星</b> —— 先对轨，后推演</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
