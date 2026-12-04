@@ -11,7 +11,8 @@
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20any%20agent-555555" alt="Works with Claude Code, Codex and any agent">
   <img src="https://img.shields.io/badge/python-3.8–3.13-3776AB" alt="Python 3.8–3.13">
   <img src="https://img.shields.io/badge/node-%E2%89%A518-339933" alt="Node ≥18">
-  <img src="https://img.shields.io/badge/tests-44%20passing-brightgreen" alt="44 tests passing">
+  <img src="https://img.shields.io/badge/tests-45%20passing-brightgreen" alt="45 tests passing">
+  <a href="#-实测成绩"><img src="https://img.shields.io/badge/%E5%A4%A7%E8%B5%9B%E7%9C%9F%E9%A2%98-2025%20%E5%8D%B7%2029%2F40-c0392b" alt="大赛真题 2025 卷 29/40"></a>
 </p>
 
 <p align="center">
@@ -23,6 +24,7 @@
 <p align="center">
   <a href="#-安装">一句话安装</a> ·
   <a href="#-一次对话长什么样">对话示例</a> ·
+  <a href="#-实测成绩">实测成绩</a> ·
   <a href="#-为什么要先问你过去的事">为什么先问过去</a> ·
   <a href="#-占一件具体的事实验性">占一件事</a> ·
   <a href="#-常见问题">常见问题</a> ·
@@ -41,6 +43,31 @@
 - ✅ **每条建议都能做**：做什么、什么时候做、怎么判断自己走在正轨上、不顺时怎么办。
 - 🎲 **也能占一件具体的事**（实验性）：「这次面试能不能过？」——用你问事的时辰起一张紫微盘来看；事关你本人时，再对照你的三套盘。
 - 🔒 **数据留在你电脑上**：排盘全部本地离线计算。
+
+## 📊 实测成绩
+
+用**全球算命师大赛**历年真题做盲测（题目与标准答案来自 [MingLi-Bench](https://github.com/DestinyLinker/MingLi-Bench)）。每个命例只给出生资料和选择题，由 agent 按本技能排盘作答；答题时不能接触答案，事后审计全部命令日志。作答模型是 Codex，每题单次作答，不用多数票、不做人工干预。
+
+**2025 年卷**（40 题，与公开榜单同卷）：
+
+| 参赛方 | 总分 | 去高去低 |
+|---|:--:|:--:|
+| **Fate3in1（本技能）** | **29/40（72.5%）** | **22/30** |
+| 参赛者 Top-20 均值 | 20.75/40 | 16/30 |
+| Tianfu Agent | 18/40 | 15/30 |
+| Claude Opus 4.6 | 15/40 | 12/30 |
+| Gemini 3.1 Pro / Doubao Seed 2.0 Pro | 15/40 | 11/30 |
+| GPT-5.4 | 13/40 | 9/30 |
+
+<sub>榜单数据来自 [mingli-quiz](https://github.com/BAOWEIDONG/mingli-quiz)。</sub>
+
+**2022–2023 留出集**（14 个命例、70 题，本技能的任何规则都没在这两年题上调过）：**33/70（47.1%）**；同两年的人类冠军约为 40% 和 37.5%，随机为 25%。
+
+说实话的部分：
+
+- 大赛判题规则（`reference/contest.md`）参考过 2024–2026 年的复盘，所以 2025 卷的 72.5% 偏乐观；**更能代表真实水平的是留出集的 47%**，而它同样高于当年冠军。
+- 「哪一年发生某事」的年份题仍是短板，目前只在随机水平。我们逐条检验过教科书上的应期信号，都没有超过随机，所以没有把它们硬写成规则。数据与已证伪的做法见 [evidence.md](skills/fate3in1/reference/evidence.md)。
+- 大赛的标准答案不等于你的人生。咨询时它照样先拿你过去的经历核对，再谈未来。
 
 ## 🚀 安装
 
@@ -258,6 +285,7 @@ Fate3in1/
 - **Checks itself on you first**: before forecasting, it asks two or three questions about your past — with predictions sealed *before* you answer — so you can see how well the chart fits you.
 - **Plain-language, calendar-based advice**: concrete time windows, what to do, how to tell you're on track, and what to do if not.
 - **Ask about one specific event** (experimental): casts a Zi Wei chart for the double-hour in which you ask ("Zi Zhan"); if the matter concerns you, it is read alongside your three natal charts. Every prediction is sealed with a follow-up date and scored when the outcome is known — there is no accuracy data for this mode yet.
+- **Benchmarked blind on real contest papers** (全球算命师大赛 questions, via MingLi-Bench): **29/40 on the 2025 paper** (Top-20 human contestants avg 20.75, Tianfu Agent 18, Claude Opus 4.6 15) and **47% on a 2022–2023 holdout** never used for tuning (human champions ~40% / 37.5%; chance 25%). Year-of-event questions remain at chance — see `reference/evidence.md`.
 - **Private by default**: all charting runs locally and offline (online place lookup only with your consent).
 - **One-step charting** for developers: `chart.py quick` produces natal charts, a year-by-year timeline and monthly views in ~15 seconds.
 
